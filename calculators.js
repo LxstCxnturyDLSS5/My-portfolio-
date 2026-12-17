@@ -5,6 +5,8 @@ const toolLinks = document.querySelectorAll('[data-link]');
 
 function showTool() {
   const hash = location.hash.slice(1);
+  // Using the skip link should not change the selected calculator.
+  if (hash === 'main' && document.querySelector('[data-link][aria-current]')) return;
   const active = ['ohm', 'vectors', 'bases'].includes(hash) ? hash : 'ohm';
   for (const panel of panels) panel.hidden = panel.dataset.tool !== active;
   for (const link of toolLinks) {
@@ -110,6 +112,8 @@ function updateOhm() {
   if (!Number.isFinite(answer)) {
     return showError('ohm', get(target === 'current' ? 'resistance' : 'current'), 'This result is too large. Enter a larger divisor.');
   }
+  // Carry the result forward if the visitor changes which value to solve for.
+  if (answer <= Number(get(target).max)) get(target).value = String(Number(answer.toPrecision(14)));
   const info = quantities[target];
   const steps = { current: v + ' ÷ ' + r, voltage: i + ' × ' + r, resistance: v + ' ÷ ' + i };
   const known = Object.keys(quantities).filter(key => key !== target);

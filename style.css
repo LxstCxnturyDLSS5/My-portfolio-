@@ -289,7 +289,7 @@ p { color: var(--body); }
 @media (max-width: 24rem) {
   .wrap { width: 90%; }
   .actions { gap: .55rem; }
-  .button { gap: .38rem; padding-inline: .75rem; font-size: .95rem; }
+  .button { gap: .38rem; padding-inline: .68rem; font-size: .95rem; }
   .button .icon { width: 1.1rem; }
 }
 @media (prefers-reduced-motion: reduce) {
@@ -432,6 +432,8 @@ select:focus-visible, input:focus-visible { outline-offset: 2px; }
   .tool-nav { padding-bottom: 1.4rem; gap: .45rem; align-items: stretch; }
   .tool-nav a { flex: 1; flex-direction: column; text-align: center; font-size: .875rem; line-height: 1.18; padding: .55rem .2rem; gap: .42rem; }
   .tool-nav img { width: 2rem; }
+  .tool-nav a { justify-content: flex-start; }
+  .tool-nav a:last-child { flex-grow: 1.2; }
   .workbench { grid-template-columns: minmax(0,1fr); margin: 1.6rem 0 3rem; gap: 1.2rem; }
   .controls > p { font-size: 1rem; }
   form { margin-top: 1rem; }

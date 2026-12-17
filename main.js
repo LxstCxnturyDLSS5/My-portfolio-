@@ -35,7 +35,11 @@ function setMenu(open) {
 
 root.classList.add('js');
 menuButton.hidden = false;
-menuButton.addEventListener('click', () => setMenu(!navigation.classList.contains('open')));
+menuButton.addEventListener('click', event => {
+  const opening = !navigation.classList.contains('open');
+  setMenu(opening);
+  if (opening && event.detail === 0) navigation.querySelector('a').focus();
+});
 document.addEventListener('keydown', event => {
   if (event.key === 'Escape' && navigation.classList.contains('open')) {
     setMenu(false);
