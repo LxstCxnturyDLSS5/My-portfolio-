@@ -1,38 +1,59 @@
-# Harold Darku | Engineering study tools
+# Harold Darku
 
-A small personal website for revising circuits, mechanics and number systems. Each tool shows how the inputs lead to an answer.
+[Open the portfolio](https://harold-darku-study-tools.spectacularbadger32.chatgpt.site/) · [About](https://harold-darku-study-tools.spectacularbadger32.chatgpt.site/about.html)
 
-## Open the website
+A computer engineering portfolio with three experiments that run in the browser. Draw a number, summarise notes or train a small regression model. The demos use local JavaScript and send no input to a server.
 
-Open `index.html` in a modern browser. The pages use relative links and local assets. They work without installing a package or running a build.
+## Interactive projects
 
-## Take a one-minute tour
+| Project | Try it | Implementation |
+| --- | --- | --- |
+| [Digit recognition](https://harold-darku-study-tools.spectacularbadger32.chatgpt.site/digits.html) | Draw a 7, then add a crossbar and compare the scores. | [Neural network inference](digits.js) and [Python training script](research/train.py) |
+| [Text summariser](https://harold-darku-study-tools.spectacularbadger32.chatgpt.site/summariser.html) | Load the example, change the sentence count and inspect the selected lines in context. | [TextRank with TF–IDF and cosine similarity](textrank.js) |
+| [Gradient descent](https://harold-darku-study-tools.spectacularbadger32.chatgpt.site/descent.html) | Compare learning rates of 0.065 and 0.250 from the same starting point. | [Mean squared error and derivatives](loss.js) and [charts](descent.js) |
 
-1. Open **Study tools**. With 12 V and 24 Ω, Ohm’s law gives 0.5 A. Change the resistance to 6 Ω and watch the current rise to 2 A. Set it to 0 Ω to see the division-by-zero check.
-2. Open **Force vectors**. For a 200 N force at 60° from the horizontal, the horizontal component is 100 N and the vertical component is about 173.21 N. Switch the reference to the vertical. The components swap because the angle now starts at the other axis.
-3. Open **Base converter**. Decimal 42 is binary 00101010 and hexadecimal 2A. Turn on the bit worth 128. The decimal value increases to 170. Enter 256 to test the upper limit.
-4. Switch to the dark theme, then open **About me**. Expand **Check your answer** to see the worked mechanics question.
+The rotating plot on the home page shows the same error function used in the training demo. The height of each point represents the error for a pair of model parameters.
 
-## How the code fits together
+## Run locally
 
-| File | Purpose |
-| --- | --- |
-| `index.html` | Introduction and direct links to the three tools |
-| `tools.html` | Labelled forms, result areas and inline SVG diagrams |
-| `about.html` | Personal introduction and a worked example |
-| `style.css` | Shared styles, colours, CSS Grid, Flexbox and mobile layouts |
-| `main.js` | Mobile navigation, keyboard controls and a saved colour theme |
-| `calculators.js` | Tool selection, input validation, calculations, diagrams and bit buttons |
-| `assets/` | Local artwork, fonts and font licences |
+Open `index.html` in a browser or run the following command from this repository and visit [localhost](http://localhost:8000).
 
-## How the calculations work
+```sh
+python -m http.server 8000
+```
 
-- **Circuits.** The site rearranges V = I × R to find the selected quantity. It uses non-negative magnitudes for a single ideal resistor and checks for zero before dividing.
-- **Mechanics.** Angles are entered in degrees. The code converts them to radians for JavaScript trigonometry. For the horizontal reference, x = F cos θ and y = F sin θ. For the clockwise vertical reference, x = F sin θ and y = F cos θ. Negative components point left or down. The diagram uses a fixed arrow length to show direction. The values show the actual force.
-- **Computing.** The converter checks the digits against the selected base before parsing them. A byte holds eight bits, so the valid range is 0 to 255. Each bit button switches one power of two on or off.
+The pages share semantic HTML navigation, one [stylesheet](style.css) and a [theme switch](main.js). The layout uses Grid and Flexbox. The old `tools.html` address redirects to the project list. The only stored preference is the colour theme.
 
-## Design and privacy
+## Keyboard and screen reader access
 
-Each page has a header, navigation, main content and footer. The menu collapses on smaller screens. Each image has alternative text, with empty alternatives for decorative icons beside a text label. All calculations run in the browser. Only the theme preference is saved, where browser storage is available.
+- Press Tab to reach the skip link. The home plot supports pause, rotation with a slider and the device’s reduced motion preference.
+- Open **Use the keyboard grid** to edit a digit. Move with the arrow keys and toggle a cell with Enter or Space. Tab leaves the grid. Each cell reports its position and ink level.
+- The summariser moves focus to the result after submission. The original passage identifies selected sentences with text for screen readers as well as a highlight.
+- **View chart data** pauses training and exposes the model values or the error at every step in a table.
 
-The project uses plain HTML, CSS and JavaScript. The retro computer illustration was generated with OpenAI image generation. DM Sans and Space Grotesk are included under the SIL Open Font License. The licence notices are in `assets/`.
+## Test the algorithms
+
+Use Node.js 20 or newer. The checks use built-in modules.
+
+```sh
+node research/check.cjs
+```
+
+The checks cover the ten bundled examples, probability totals, sentence ranking, duplicates and ties, the analytical gradients and all 60 available learning rates.
+
+## Reproduce the digit model
+
+The Python script splits 1,797 recorded digits into 1,437 training examples and 360 held-out examples with a stratified split and seed 42. It augments only the training data. A 64-input network uses 48 ReLU units and ten output scores. The script rounds the trained weights to six decimal places before evaluating and exporting them.
+
+```sh
+python -m pip install numpy==2.3.5 scipy==1.17.0 scikit-learn==1.8.0 threadpoolctl
+python research/train.py
+```
+
+The exported model classified **355 of 360** held-out digits correctly (98.6%). This result applies to that split. Finger and mouse drawings can differ from the recorded digits. The ten examples in the interface come from the training split.
+
+## Sources and licences
+
+- E. Alpaydin and C. Kaynak, [Optical Recognition of Handwritten Digits](https://doi.org/10.24432/C50P49), UCI Machine Learning Repository (1998), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The project uses the scikit-learn subset, normalised inputs, augmented training data, exported model weights and selected 8 × 8 examples.
+- Rada Mihalcea and Paul Tarau, [TextRank](https://aclanthology.org/W04-3252/) (2004). The summariser adapts graph ranking to sentence vectors with English stop words.
+- [Inter](https://github.com/rsms/inter), locally hosted Latin subsets, [SIL Open Font License](assets/Inter-LICENSE.txt).
