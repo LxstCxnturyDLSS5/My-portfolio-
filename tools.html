@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Study tools | Harold Darku</title>
+  <meta name="description" content="Solve Ohm’s law, draw forces in two dimensions and explore how an 8-bit number works.">
+  <meta name="author" content="Harold Darku">
+  <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <script src="main.js" defer></script>
+  <script src="calculators.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap bar">
+      <a class="brand" href="index.html" aria-label="Harold Darku home">
+        <img src="assets/mark.svg" alt="" width="46" height="46">Harold Darku
+      </a>
+      <nav id="navigation" aria-label="Main">
+        <a href="index.html">Home</a>
+        <a href="tools.html" aria-current="page">Study tools</a>
+        <a href="about.html">About me</a>
+      </nav>
+      <button class="theme circle" aria-label="Use dark theme" title="Use dark theme" type="button" hidden>
+        <svg class="icon i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.6 14.4A9 9 0 0 1 9.6 3.3a9 9 0 1 0 11 11.1Z"/></svg><svg class="icon i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M4.9 4.9l1.4 1.4m11.4 11.4 1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+      </button>
+      <button class="toggle circle" aria-expanded="false" aria-controls="navigation" aria-label="Open menu" type="button" hidden>
+        <svg class="icon i-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5.5h18M3 12h18M3 18.5h18"/></svg><svg class="icon i-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 5 14 14m0-14L5 19"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <main id="main" class="wrap">
+    <h1 class="tools-title">Study <span class="marker">tools</span>.</h1>
+    <nav class="tool-nav" aria-label="Calculators">
+      <a class="ohm" href="#ohm" data-link="ohm"><img src="assets/circuits.svg" alt="" width="42" height="34">Ohm’s law</a>
+      <a class="vectors" href="#vectors" data-link="vectors"><img src="assets/forces.svg" alt="" width="42" height="34">Force vectors</a>
+      <a class="bases" href="#bases" data-link="bases"><img src="assets/binary.svg" alt="" width="42" height="34">Base converter</a>
+    </nav>
+    <noscript>Turn on JavaScript to calculate results and update the diagrams.</noscript>
+
+    <section class="workbench ohm" data-tool="ohm" aria-labelledby="ohm-heading">
+      <div class="controls">
+        <h2 id="ohm-heading">Ohm’s law</h2>
+        <p>Choose what to find, then enter the two values you know.</p>
+        <form id="ohm-form" novalidate>
+          <div class="field">
+            <label for="unknown">Find</label>
+            <select id="unknown" name="unknown">
+              <option value="current">Current (I)</option>
+              <option value="voltage">Voltage (V)</option>
+              <option value="resistance">Resistance (R)</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="voltage">Voltage (volts)</label>
+            <div class="unit-input">
+              <input id="voltage" name="voltage" type="number" inputmode="decimal" value="12" min="0" max="1000000000" step="any" required>
+              <span aria-hidden="true">V</span>
+            </div>
+          </div>
+          <div class="field">
+            <label for="current">Current (amperes)</label>
+            <div class="unit-input">
+              <input id="current" name="current" type="number" inputmode="decimal" value="0.5" min="0" max="1000000000" step="any" required>
+              <span aria-hidden="true">A</span>
+            </div>
+          </div>
+          <div class="field">
+            <label for="resistance">Resistance (ohms)</label>
+            <div class="unit-input">
+              <input id="resistance" name="resistance" type="number" inputmode="decimal" value="24" min="0" max="1000000000" step="any" required>
+              <span aria-hidden="true">Ω</span>
+            </div>
+          </div>
+          <p class="error" id="ohm-error" role="alert"></p>
+          <button class="reset" type="reset"><svg class="icon i-restore" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10a9 9 0 1 1 2.5 8.5M3 4v6h6"/></svg>Reset example</button>
+        </form>
+      </div>
+      <div class="result" id="ohm-result">
+        <span class="label" id="solved-name">Current</span>
+        <output class="answer" for="voltage resistance" id="ohm-answer" form="ohm-form"></output>
+        <svg viewBox="0 0 320 115" class="graphic circuit" role="img" aria-label="A single resistor connected to a voltage source in a closed loop. Conventional current travels clockwise.">
+          <g fill="none" stroke="currentColor" stroke-width="3.3" stroke-linejoin="round" stroke-linecap="round">
+            <path d="M51 53V26h60l7-13 14 26 14-26 14 26 14-26 14 26 14-26 7 13h60v72H51V70"/>
+            <path d="M28 53h46M40 70h22M15 44h11m-5.5-5.5v11M15 80h11"/>
+            <path d="M234 80h-44m9-7-9 7 9 7"/>
+          </g>
+          <g font-size="16" font-weight="700" fill="currentColor">
+            <text x="83" y="68">V</text><text x="155" y="63">R</text><text x="211" y="71">I</text>
+          </g>
+        </svg>
+        <div class="work">
+          <h3>Working</h3>
+          <p class="calculation" id="ohm-equation"></p>
+          <p id="ohm-explanation"></p>
+        </div>
+      </div>
+    </section>
+
+    <section class="workbench vectors" data-tool="vectors" aria-labelledby="vectors-heading">
+      <div class="controls">
+        <h2 id="vectors-heading">Force vectors</h2>
+        <p>Choose the axis your angle starts from. The diagram updates as you type.</p>
+        <form id="vectors-form" novalidate>
+          <div class="field">
+            <label for="force">Force magnitude (newtons)</label>
+            <div class="unit-input">
+              <input id="force" name="force" type="number" inputmode="decimal" value="200" min="0" max="1000000000" step="any" required>
+              <span aria-hidden="true">N</span>
+            </div>
+          </div>
+          <div class="field">
+            <label for="angle">Angle (degrees)</label>
+            <div class="unit-input">
+              <input id="angle" name="angle" type="number" inputmode="decimal" value="60" min="-360" max="360" step="any" required>
+              <span aria-hidden="true">°</span>
+            </div>
+          </div>
+          <div class="field">
+            <label for="reference">Measure from</label>
+            <select id="reference" name="reference">
+              <option value="x">Horizontal (+x), anticlockwise</option>
+              <option value="y">Vertical (+y), clockwise</option>
+            </select>
+          </div>
+          <p class="error" id="vectors-error" role="alert"></p>
+          <button class="reset" type="reset"><svg class="icon i-restore" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10a9 9 0 1 1 2.5 8.5M3 4v6h6"/></svg>Reset example</button>
+        </form>
+      </div>
+      <div class="result" id="vectors-result">
+        <div class="pair" aria-live="polite" aria-atomic="true">
+          <div><span class="label horizontal">Horizontal</span><strong id="x-answer"></strong></div>
+          <div><span class="label vertical">Vertical</span><strong id="y-answer"></strong></div>
+        </div>
+        <svg id="diagram" class="graphic diagram" viewBox="0 0 320 224" role="img" aria-label="Vector diagram showing horizontal and vertical force components">
+          <g stroke="#576b61" stroke-width="1.5" stroke-linecap="round" fill="none">
+            <path d="M22 112H300m-7-5 7 5-7 5M160 214V10m-5 7 5-7 5 7"/>
+            <path id="triangle" stroke="#384b42" stroke-dasharray="5 5" stroke-width="2.2"/>
+          </g>
+          <g font-weight="700" fill="#17261d" font-size="15">
+            <text x="286" y="135">+x</text><text x="171" y="18">+y</text>
+          </g>
+          <path id="arc" fill="#ffcc26" stroke="#7d6311" stroke-width="1.2"/>
+          <path id="x-line" stroke="#0d6375" stroke-width="4.5" stroke-linecap="round"/>
+          <path id="y-line" stroke="#903e23" stroke-width="4.5" stroke-linecap="round"/>
+          <g id="arrow" fill="#171716">
+            <path d="M0 0H78" stroke="#171716" stroke-width="3.7"/>
+            <path d="M88 0 72-7l3 7-3 7Z"/>
+          </g>
+          <circle cx="160" cy="112" r="4.2" fill="#171716"/>
+        </svg>
+        <div class="work">
+          <h3>Working</h3>
+          <p class="calculation" id="x-work"></p>
+          <p class="calculation" id="y-work"></p>
+          <p id="vector-note"></p>
+        </div>
+      </div>
+    </section>
+
+    <section class="workbench bases" data-tool="bases" aria-labelledby="bases-heading">
+      <div class="controls">
+        <h2 id="bases-heading">Base converter</h2>
+        <p>Convert an unsigned 8-bit number. Each value must fit between 0 and 255 in decimal.</p>
+        <form id="bases-form" novalidate>
+          <div class="field">
+            <label for="base">Input base</label>
+            <select id="base" name="base">
+              <option value="10">Decimal (base 10)</option>
+              <option value="2">Binary (base 2)</option>
+              <option value="16">Hexadecimal (base 16)</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="digits">Number</label>
+            <input id="digits" name="digits" type="text" inputmode="numeric" value="42" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-describedby="digits-hint" required>
+            <span class="hint" id="digits-hint"></span>
+          </div>
+          <p class="error" id="bases-error" role="alert"></p>
+          <button class="reset" type="reset"><svg class="icon i-restore" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10a9 9 0 1 1 2.5 8.5M3 4v6h6"/></svg>Reset example</button>
+        </form>
+      </div>
+      <div class="result" id="bases-result">
+        <dl class="values" aria-live="polite" aria-atomic="true">
+          <div><dt>Decimal</dt><dd id="decimal"></dd></div>
+          <div><dt>Binary</dt><dd id="binary"></dd></div>
+          <div><dt>Hexadecimal</dt><dd id="hex"></dd></div>
+        </dl>
+        <div class="work">
+          <h3>Place values</h3>
+          <p>Tap a bit to turn its value on or off.</p>
+          <div class="bits" role="group" aria-label="Toggle individual bits">
+            <button type="button" data-weight="128" aria-label="Bit worth 128"><span>0</span>128</button>
+            <button type="button" data-weight="64" aria-label="Bit worth 64"><span>0</span>64</button>
+            <button type="button" data-weight="32" aria-label="Bit worth 32"><span>0</span>32</button>
+            <button type="button" data-weight="16" aria-label="Bit worth 16"><span>0</span>16</button>
+            <button type="button" data-weight="8" aria-label="Bit worth 8"><span>0</span>8</button>
+            <button type="button" data-weight="4" aria-label="Bit worth 4"><span>0</span>4</button>
+            <button type="button" data-weight="2" aria-label="Bit worth 2"><span>0</span>2</button>
+            <button type="button" data-weight="1" aria-label="Bit worth 1"><span>0</span>1</button>
+          </div>
+          <p class="calculation" id="expansion"></p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <span>© 2026 Harold Darku</span>
+      <a href="tools.html">Study tools</a>
+      <a href="about.html">About me</a>
+    </div>
+  </footer>
+</body>
+</html>
